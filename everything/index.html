@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything from Anything: Approximate 3D Dissection with the Error Hidden Inside</title>
+<style>
+  body { margin: 0; background: #fff; color: #222; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.55; }
+  main { max-width: 52em; margin: 0 auto; padding: 3em 1.5em 4em; }
+  h1 { font-size: 2.1em; font-weight: 600; line-height: 1.25; text-align: center; margin: 0 0 .6em; }
+  .authors, .venue { text-align: center; margin: .2em 0; }
+  .authors a { color: inherit; }
+  .venue { color: #666; }
+  .links { text-align: center; margin: 1.4em 0 2.2em; }
+  .links a, .links span { display: inline-block; margin: .25em; padding: .45em 1.1em; border-radius: 2em; font-size: .95em; text-decoration: none; }
+  .links a { background: #222; color: #fff; }
+  .links a:hover { background: #444; }
+  .links span { background: #efefef; color: #555; }
+  video, img { display: block; margin: 0 auto; max-width: 100%; }
+  .caption { color: #555; font-size: .93em; text-align: center; margin: .6em auto 0; max-width: 40em; }
+  h2 { font-size: 1.35em; font-weight: 600; text-align: center; margin: 2.6em 0 .8em; }
+  .abstract { text-align: justify; }
+  pre { background: #f6f6f6; padding: 1em; overflow-x: auto; font-size: .85em; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Everything from Anything:<br>Approximate 3D Dissection with the Error Hidden Inside</h1>
+<p class="authors"><a href="../">Vinícius Hirono Gonçalves</a> &nbsp;&nbsp; Paula Dornhofer Paro Costa</p>
+<p class="venue">Unicamp &middot; Preprint, 2026 &middot; M.Sc. work</p>
+
+<div class="links">
+  <a href="../pdf/everything_from_anything_3d_dissection.pdf">Paper (PDF)</a>
+  <span>Code upon publication</span>
+</div>
+
+<video src="bunny_cube.mp4" autoplay loop muted playsinline style="height:300px" aria-label="Bunny pieces rearranging into a cube"></video>
+<p class="caption">The Stanford bunny cut into 12 smooth mesh pieces that also form a cube.</p>
+
+<h2>Abstract</h2>
+<p class="abstract">A dissection cuts one shape, such as a bunny, into pieces that rearrange into another, such as a cube. Dissections are used for puzzles, two-form objects and shape transformations, but in three dimensions exact dissections do not generally exist: Dehn's theorem implies that two solids of equal volume cannot in general be cut into pieces that rearrange exactly, so some material must be omitted. Existing 3D methods return voxel puzzles. We present approximate dissections of smooth solids into closed mesh pieces, each representing the same solid in both shapes. Because Dehn's theorem does not constrain where the omitted material must lie, we optimise its placement toward the interior: defining each piece as the intersection of a cell of one shape with the inverse-transformed cell of the other ensures that any layout is valid, and a depth-weighted objective guides both the layout search and the resolution of contested regions so that most missing volume lies inside the solid. On 14 pairs of smooth shapes, against Zhou and Wang's lattice search and the best any voxel dissection can reach at Tang et al.'s resolutions, our 12-piece dissections preserve the features the lattice search loses and sink 3.7 times less of the input surface, with less material missing. Using monotone partitions also yields dissections that can be disassembled and reassembled one piece at a time.</p>
+
+<h2>Voxels versus smooth pieces</h2>
+<img src="hero_contrast.png" alt="Voxel bunny and cube with red disagreeing voxels, next to smooth mesh pieces with no visible error">
+<p class="caption">Left: a lattice dissection, where the two shapes disagree (red). Right: our pieces are the same solid in both shapes, and the missing material stays inside.</p>
+
+<h2>One piece, two places</h2>
+<img src="piece_identity.png" alt="A single piece shown in the bunny and in the cube">
+<p class="caption">The ear piece. In the voxel dissection it has a different shape in the bunny and in the cube; ours is the same solid in both.</p>
+
+<h2>More results</h2>
+<img src="gallery_sturdy.jpg" alt="Gallery of smooth dissections between several pairs of shapes">
+
+<h2>BibTeX</h2>
+<pre>@misc{goncalves2026everything,
+  title  = {Everything from Anything: Approximate 3D Dissection with the Error Hidden Inside},
+  author = {Gon{\c{c}}alves, Vin{\'i}cius Hirono and Costa, Paula Dornhofer Paro},
+  year   = {2026},
+  note   = {Preprint}
+}</pre>
+
+</main>
+</body>
+</html>

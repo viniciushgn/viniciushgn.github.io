@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approximate Hinged Dissection via Hinge Homotopy</title>
+<style>
+  body { margin: 0; background: #fff; color: #222; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.55; }
+  main { max-width: 52em; margin: 0 auto; padding: 3em 1.5em 4em; }
+  h1 { font-size: 2.1em; font-weight: 600; line-height: 1.25; text-align: center; margin: 0 0 .6em; }
+  .authors, .venue { text-align: center; margin: .2em 0; }
+  .authors a { color: inherit; }
+  .venue { color: #666; }
+  .links { text-align: center; margin: 1.4em 0 2.2em; }
+  .links a, .links span { display: inline-block; margin: .25em; padding: .45em 1.1em; border-radius: 2em; font-size: .95em; text-decoration: none; }
+  .links a { background: #222; color: #fff; }
+  .links a:hover { background: #444; }
+  .links span { background: #efefef; color: #555; }
+  img { display: block; margin: 0 auto; max-width: 100%; }
+  .caption { color: #555; font-size: .93em; text-align: center; margin: .6em auto 0; max-width: 42em; }
+  h2 { font-size: 1.35em; font-weight: 600; text-align: center; margin: 2.6em 0 .8em; }
+  .abstract { text-align: justify; }
+  pre { background: #f6f6f6; padding: 1em; overflow-x: auto; font-size: .85em; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Approximate Hinged Dissection<br>via Hinge Homotopy</h1>
+<p class="authors"><a href="../">Vinícius Hirono Gonçalves</a> &nbsp;&nbsp; Paula Dornhofer Paro Costa</p>
+<p class="venue">Unicamp &middot; Manuscript in preparation, 2026 &middot; M.Sc. work</p>
+
+<div class="links">
+  <span>Manuscript in preparation</span>
+  <span>Code upon publication</span>
+</div>
+
+<img src="hinged_bearcat.gif" alt="Five hinged pieces swinging from a bear into a cat" style="height:260px">
+<p class="caption">Five pinned pieces swinging from a bear into a cat; white dots mark the hinge pins.</p>
+
+<h2>Abstract</h2>
+<p class="abstract">A hinged dissection is a set of pieces joined by pins that swings from one shape into another. Exact hinged dissections exist between any two polygons of equal area, but for complex organic silhouettes they require an impractically large number of pieces, and the only practical method, RIOT, deforms both shapes until an inside-out chain of pieces tiles them. We handle hinging in the discrete structure of the dissection. A lattice search for dissections, with its moves unchanged, is ranked by an objective that is ramped from pure shape fit to shape fit plus a hinge term, the weight of a spanning tree whose edges measure how far apart two pieces' shared corner lands in the second shape, so that the hinge tree follows from the state. On polyomino benchmarks, where exact hinged dissections exist, this recovers them on 65 of the 66 pairs of free pentominoes, at the certified minimal piece count on 62, and on 557 of the 595 hexomino pairs. For naturalistic outlines we shape the hinged pieces with an arc graph, in which touching pieces share their boundary across both assemblies and every pin is a shared point. On RIOT's 12 pairs, at its piece counts and measured on its own figure, our area mismatch is lower on every pair, with a median of 4.1 against 8.0%.</p>
+
+<h2>Swinging motions</h2>
+<img src="hinged_teaser.png" alt="Two rows of six frames: a bear swinging into a cat and a logo swinging into a shoe">
+<p class="caption">Two hinged dissections swinging from one shape to the other: a bear into a cat, and a logo into a shoe.</p>
+
+<h2>Exact polyominoes &amp; naturalistic gallery</h2>
+<img src="hinged_gallery_vec.png" alt="Gallery of hinged dissections across naturalistic shape pairs">
+<p class="caption">Naturalistic pairs shaped by our arc graph with shared pins (median area mismatch 4.1% vs. 8.0% for RIOT).</p>
+
+<h2>BibTeX</h2>
+<pre>@misc{goncalves2026hinged,
+  title  = {Approximate Hinged Dissection via Hinge Homotopy},
+  author = {Gon{\c{c}}alves, Vin{\'i}cius Hirono and Costa, Paula Dornhofer Paro},
+  year   = {2026},
+  note   = {Manuscript in preparation}
+}</pre>
+
+</main>
+</body>
+</html>
