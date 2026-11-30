@@ -4,36 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vinícius Hirono Gonçalves</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
 <meta name="description" content="Vinícius Hirono Gonçalves: geometry processing and dissections, Unicamp.">
 <style>
   :root { --ink: #222; --soft: #6b6b6b; --line: #e6e6e6; --link: #2a5d9f; }
+  @font-face { font-family: Biolinum; src: url(fonts/LinBiolinum_R.woff) format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: Biolinum; src: url(fonts/LinBiolinum_RB.woff) format("woff"); font-weight: 600 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: Biolinum; src: url(fonts/LinBiolinum_RI.woff) format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: Libertine; src: url(fonts/LinLibertine_RZ.woff) format("woff"); font-weight: 600; font-style: normal; font-display: swap; }
   * { box-sizing: border-box; }
   body { margin: 0; color: var(--ink); background: #fff;
-         font: 15px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+         font: 16px/1.6 Biolinum, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   a { color: var(--link); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: 940px; margin: 0 auto; padding: 64px 32px 40px; display: grid;
           grid-template-columns: 200px 1fr; gap: 48px; }
   main { max-width: 660px; }
   .side img.me { width: 160px; height: 160px; object-fit: cover; border-radius: 6px; display: block; }
-  .side h1 { font: 600 26px/1.25 Georgia, "Times New Roman", serif; margin: 22px 0 6px; }
+  .side h1 { font: 600 28px/1.2 Libertine, Georgia, "Times New Roman", serif; margin: 22px 0 6px; }
   .side .role { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); margin: 0 0 18px; }
   .side ul { list-style: none; padding: 0; margin: 0; font-size: 14px; }
   .side li { margin: 4px 0; }
   .side li span { color: var(--soft); }
   .bio p { margin: 0 0 14px; max-width: 44em; }
-  h2 { font: 600 15px/1 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: .12em;
+  h2 { font: 700 15px/1 Biolinum, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: .12em;
        text-transform: uppercase; margin: 40px 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
   .pub { display: grid; grid-template-columns: 192px 1fr; gap: 22px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: center; }
   .pub .thumb { width: 192px; height: 120px; display: flex; align-items: center; justify-content: center;
-                border: 1px solid #e4e4e4; border-radius: 6px; overflow: hidden; background: #fff; }
-  .pub .thumb img, .pub .thumb video { width: 100%; height: 100%; object-fit: contain; }
+                border-radius: 8px; overflow: hidden; background: #f4f3ef; }
+  .pub .thumb img, .pub .thumb video { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
   .pub .thumb img.gif { width: auto; height: 92%; }
-  .pub .t { font-weight: 600; font-size: 15.5px; line-height: 1.35; color: var(--ink); }
+  .pub .thumb.hover { position: relative; }
+  .pub .thumb.hover video { position: absolute; inset: 0; opacity: 0; transition: opacity .25s; }
+  .pub .thumb.hover.on video { opacity: 1; }
+  .pub .thumb.hover.on img { opacity: 0; }
+  .pub a.t:hover { color: var(--link); text-decoration: none; }
+  .news { list-style: none; padding: 0; margin: 6px 0 0; font-size: 14px; }
+  .news li { display: grid; grid-template-columns: 76px 1fr; gap: 8px; padding: 3px 0; }
+  .news li span { color: var(--soft); }
+  .pub .t { font-weight: 700; font-size: 16.5px; line-height: 1.35; color: var(--ink); }
   .pub .a { color: var(--soft); font-size: 14px; margin: 4px 0 0; }
   .pub .a b { color: var(--ink); font-weight: 600; }
   .pub .v { font-size: 14px; font-style: italic; margin: 2px 0 0; }
-  .pub .l { font-size: 13px; margin: 6px 0 0; letter-spacing: .02em; }
+  .pub .l { font-size: 11.5px; margin: 7px 0 0; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
   .pub .l a { margin-right: 14px; }
   .pub .l span { color: var(--soft); margin-right: 14px; }
   .plain p { margin: 10px 0; }
@@ -53,7 +66,7 @@
 <aside class="side">
   <img class="me" src="img/photo.jpg" alt="Photo of Vinícius Hirono Gonçalves">
   <h1>Vinícius Hirono Gonçalves</h1>
-  <p class="role">Unicamp</p>
+  <p class="role">Ph.D. student &middot; Unicamp</p>
   <ul>
     <li><span>hirono.research at gmail</span></li>
     <li><a href="cv.pdf">CV</a></li>
@@ -68,10 +81,21 @@
     <p>I've been through some hard times, and I got through them because people made time for me. If you want to talk about graphics, research, grad school, or just need someone to listen, write to me. My inbox is always open.</p>
   </div>
 
+  <h2>News</h2>
+  <ul class="news">
+    <li><span>Nov 2026</span><div>Preprints of the 3D and 2D dissection papers are online.</div></li>
+    <li><span>Nov 2026</span><div>Started my Ph.D. at Unicamp, in the H.IAAC project.</div></li>
+    <li><span>Oct 2026</span><div>Teaching materials I contributed to, <em>Can we trust AI outputs?</em>, were accepted at the NeurIPS 2026 Education Track.</div></li>
+    <li><span>Aug 2025</span><div>Presented <em>Reassemble by Packing</em> at SIGGRAPH 2025 in Vancouver, also selected for a Technical Papers session.</div></li>
+    <li><span>2025</span><div>Tertiary reviewer for SIGGRAPH Asia 2025, and Tutorial Week at the Summer Geometry Initiative.</div></li>
+    <li><span>2025</span><div>Teaching assistant for EA979, Introduction to Computer Graphics and Image Processing.</div></li>
+    <li><span>Mar 2024</span><div>Started my M.Sc. at Unicamp with Paula Dornhofer Paro Costa.</div></li>
+  </ul>
+
   <h2>Research</h2>
 
   <div class="pub">
-    <a class="thumb" href="everything/"><img src="img/t_3d.png" alt="Smooth mesh pieces forming a bunny and a cube"></a>
+    <a class="thumb hover" href="everything/"><img src="img/t_3d.png" alt="Smooth mesh pieces forming a bunny and a cube"><video src="img/bunny_cube.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></a>
     <div>
       <a class="t" href="everything/">Everything from Anything: Approximate 3D Dissection with the Error Hidden Inside</a>
       <p class="a"><b>Vinícius Hirono Gonçalves</b>, Paula Dornhofer Paro Costa</p>
@@ -104,7 +128,7 @@
     <div>
       <a class="t" href="reassemble/">Reassemble by Packing: Path-Valid Spectral Placement for 3D Fragment Assembly</a>
       <p class="a"><b>Vinícius Hirono Gonçalves</b>, Paula Dornhofer Paro Costa</p>
-      <p class="v">SIGGRAPH 2025 Posters, selected for oral presentation</p>
+      <p class="v">SIGGRAPH 2025 Posters, also selected for a Technical Papers session</p>
       <p class="l"><a href="reassemble/">Project page</a><a href="https://doi.org/10.1145/3721250.3743043">ACM Digital Library</a></p>
     </div>
   </div>
@@ -120,7 +144,15 @@
   </div>
 </main>
 
-<footer>© 2026 Vinícius Hirono Gonçalves</footer>
+<footer>© 2026 Vinícius Hirono Gonçalves &middot; Layout inspired by <a href="https://github.com/tovacinni/research-website-template">research-website-template</a></footer>
 </div>
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.querySelectorAll('.thumb.hover').forEach(function (a) {
+      var v = a.querySelector('video');
+      a.addEventListener('mouseenter', function () { v.currentTime = 0; v.play(); a.classList.add('on'); });
+      a.addEventListener('mouseleave', function () { a.classList.remove('on'); v.pause(); });
+    });
+</script>
 </body>
 </html>
